@@ -17,14 +17,14 @@ def slice_me(family: list, start: int, end: int) -> list:
     try:
         assert isinstance(family, list), "ce n'est pas une liste"
         assert len(family) > 0, "la liste est vide"
-        assert isinstance(start, int) and isinstance(end, int), "not a int"
+        assert isinstance(start, int) and isinstance(end, int), "ce n'est pas un int"
         assert all(isinstance(x, list)
-                   for x in family), "one element is not a list"
+                   for x in family), "un élément n'est pas une liste"
         assert all(len(family[0]) == len(
-            n) for n in family), "The list have element with not the same size"
-        assert isinstance(
-            start, bool) and isinstance(
-            end, bool), "You use boolean not int"
+            n) for n in family), "La liste a un élément qui n'est pas de la meme taille"
+        assert not isinstance(
+            start, bool) and not isinstance(
+            end, bool), "tu utilises un booléen pas un int"
         array = np.array(family)
         newList = array[start: end]
         print("My shape is :", np.shape(array))
